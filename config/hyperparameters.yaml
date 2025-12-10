@@ -1,0 +1,64 @@
+# Configuration des hyperparamètres selon l'article
+# "On Breast Cancer Detection: An Application of Machine Learning Algorithms"
+
+defaults:
+  random_state: 42
+  test_size: 0.3
+  validation_size: 0.1
+
+models:
+  gru_svm:
+    batch_size: 128
+    cell_size: 128
+    dropout_rate: 0.5
+    epochs: 3000
+    learning_rate: 0.001
+    norm: L2
+    svm_c: 5
+    optimizer: adam
+    
+  linear_regression:
+    batch_size: 128
+    epochs: 3000
+    learning_rate: 0.001
+    loss: squared_error
+    
+  mlp:
+    batch_size: 128
+    hidden_layers: [500, 500, 500]
+    activation: relu
+    dropout_rate: null
+    epochs: 3000
+    learning_rate: 0.01
+    
+  nearest_neighbor:
+    k_neighbors: 5
+    l1_epochs: 1
+    l2_epochs: 1
+    norm_l1: manhattan
+    norm_l2: euclidean
+    
+  softmax:
+    batch_size: 128
+    epochs: 3000
+    learning_rate: 0.001
+    loss: log_loss
+    
+  svm:
+    batch_size: 128
+    epochs: 3000
+    learning_rate: 0.001
+    norm: L2
+    svm_c: 5
+    kernel: linear
+
+data_preprocessing:
+  standardization: true
+  method: z-score
+  split_ratio: 0.7  # 70% train, 30% test
+  stratify: true
+
+evaluation:
+  metrics: [accuracy, tpr, tnr, fpr, fnr]
+  cross_validation: false
+  k_folds: 5
